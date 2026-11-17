@@ -1,0 +1,14 @@
+create database student_management;
+use student_management;
+create table dept(c_name varchar(50) primary key,status varchar(50) default("Active"));
+create table staff(id int auto_increment,name varchar(50),department varchar(50),primary key(id,department),foreign key(department) references dept(c_name));
+create table student_details(id int primary key auto_increment,name varchar(50),age int,phone_no varchar(10),college varchar(50)); 
+create table enrollments(id int auto_increment,student int,trainer int, primary key(id,student),foreign key(student) references student_details(id),foreign key(trainer) references staff(id));
+insert into dept(c_name) values("Fullstack"),("Marketing"),("CCNA"),("DA"),("Communication"),("Aptitude");
+insert into staff(name,department) values("Ramu","Fullstack"),("Ramana","Fullstack"),("Ammu","Communication"),("Mahesh","Aptitude"),("Devara","CCNA"),("Charan","DA"),("Vamsi","Marketing"),("Sandeep","Fullstack");
+insert into student_details(name,age,phone_no,college) values("Monish",23,"9XXXXX","PEC"),("Anji",24,null,"Vadodara"),("Akhil",24,null,"PEC"),("Varma",24,null,"Rayudupalem"),("Surya",25,"837728","PEC"),("Surya",25,"94939","BIT"),("Sai Raj",24,"9XXXXX","Ideal");
+insert into student_details values(8,"Mr.X",26,null,"Jamanadas");
+insert into enrollments(student,trainer) values(1,1),(2,4),(3,1),(4,3),(5,6),(6,6),(7,7),(8,5);
+select * from enrollments;
+select s.name,s.department,d.status from staff s inner join dept d on s.department=d.c_name order by s.id;
+select e.id,s.name,s.age,s.college,s.phone_no,st.name,department from enrollments e inner join (student_details s,staff st) on e.student=s.id and e.trainer=st.id;
