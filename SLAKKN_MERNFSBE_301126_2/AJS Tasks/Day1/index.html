@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>JS Basics</title>
+
+        <link rel="stylesheet" href="../assets/styles.css">
+    </head>
+
+    <body>
+
+        <header class="main-header">
+        <h1>Advanced JS Basics</h1>
+
+        <nav>
+            <a href="#task1">Task1</a>
+        </nav>
+        </header>
+        <section class="task" id="task1">
+            <h1 style="text-align: center;">Check the Console</h1>
+        </section>
+        <script>
+            //Task1
+            var studentName="Arun";
+            let score=50;
+            score=75;
+            const course="Javascript"
+            console.log(studentName,score,course);
+            //Task2
+            function checkScope(){
+                if(true){
+                    var first=10;
+                    let second=20;
+                    const third=30;
+                };
+                console.log(first,second,third);
+            }
+            //checkScope();
+            //Task3
+            let marks=80;
+            const showMarks=()=>{
+                let marks=95;
+                console.log(marks);
+            }
+            showMarks();
+            console.log(marks);
+            //Task4
+            const status=(marks>=50)?"Pass":"Fail";
+            console.log(status);
+            //Task5
+            const checkAge=(age)=>{
+                if(age<18){
+                    return "Not Eligible";
+                }
+                return "Eligible";
+            }
+            console.log(checkAge(16));
+            //Task6
+            const Counter=()=>{
+                let count=10;
+                const inner=()=>{
+                    count+=1;
+                    return count;
+                }
+                inner();
+                console.log(count);
+            }
+            Counter();
+            //task7
+            let total=100;
+            total+=50;
+            console.log(total++);
+            console.log(total);
+            console.log(++total);
+            //Task8
+            let result=10+true;
+            console.log(typeof(result));
+            result+="Ten"
+            console.log(result);
+            
+            //Task9
+            let enteredPin = "1234"
+            let savedPin = 1234;
+            console.log(enteredPin==savedPin,enteredPin===savedPin);
+            enteredPin=Number(enteredPin);
+            console.log(enteredPin==savedPin,enteredPin===savedPin);
+            //Task10
+            let value=null;
+            console.log(!value);
+            console.log(value===null)
+            value=0;
+            console.log(!value);
+            value="";
+            console.log(!value);
+            value="JS";
+            console.log(!value);
+        </script>
+
+    </body>
+</html>
