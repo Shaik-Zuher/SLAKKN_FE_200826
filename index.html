@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,22 +11,65 @@
     <header class="main-header">
         <h1>Task Portal</h1>
     </header>
+
     <main>
-        
         <section class="task">
-            <div id="display">
-                <div class="bg"><a href="HTML Tasks/index.html" target="_blank"> HTML</a></div>
-                <div class="bg"><a href="CSS Tasks/index.html" target="_blank">CSS</a></div>
-                <div class="bg"><a href="BS &Tailwind Tasks/index.html" target="_blank">Bootstrap</a></div>
-                <div class="bg"><a href="BS &Tailwind Tasks/index.html" target="_blank">Tailwind</a></div>
-                <div class="bg"><a href="JS Tasks/index.html" target="_blank">JS</a></div>
-                <div class="bg"><a href="React_Task/dist/index.html" target="_blank">React</a></div>
-                <div class="bg"><a href="https://github.com/Shaik-Zuher/SLAKKN_FE_200826/tree/master/SQL%20Tasks" target="_blank">SQL</a></div>
+
+            <div class="mode-selector">
+                <span id="frontendLabel" class="active">Frontend</span>
+
+                <label class="switch">
+                    <input type="checkbox" id="modeToggle">
+                    <span class="slider"></span>
+                </label>
+
+                <span id="backendLabel">Backend</span>
+            </div>
+
+            <div id="frontendTasks">
+                <div id="display">
+                    <div class="bg"><a href="SLAKKN_FE_200826/HTML Tasks/index.html" target="_blank">HTML</a></div>
+                    <div class="bg"><a href="SLAKKN_FE_200826/CSS Tasks/index.html" target="_blank">CSS</a></div>
+                    <div class="bg"><a href="SLAKKN_FE_200826/BS &Tailwind Tasks/index.html" target="_blank">Bootstrap</a></div>
+                    <div class="bg"><a href="SLAKKN_FE_200826/BS &Tailwind Tasks/index.html" target="_blank">Tailwind</a></div>
+                    <div class="bg"><a href="SLAKKN_FE_200826/JS Tasks/index.html" target="_blank">JS</a></div>
+                    <div class="bg"><a href="SLAKKN_FE_200826/React_Task/dist/index.html" target="_blank">React</a></div>
+                    <div class="bg"><a href="https://github.com/Shaik-Zuher/SLAKKN_FE_200826/tree/master/SQL%20Tasks" target="_blank">SQL</a></div>
+                </div>
+            </div>
+            <div id="backendTasks" hidden>
+                <div id="display">
+                    <div class="bg"><a href="SLAKKN_MERNFSBE_301126_2/AJS Tasks/index.html" target="_blank">Advanced JS</a></div>
+                </div>
             </div>
         </section>
     </main>
+
     <footer>
-        <p> Shaik Zuheruddin &copy;2026</p>
+        <p>Shaik Zuheruddin &copy;2026</p>
     </footer>
+
+    <script>
+        const modeToggle = document.getElementById("modeToggle");
+
+        const frontendTasks = document.getElementById("frontendTasks");
+        const backendTasks = document.getElementById("backendTasks");
+
+        const frontendLabel = document.getElementById("frontendLabel");
+        const backendLabel = document.getElementById("backendLabel");
+
+        modeToggle.addEventListener("change", () => {
+
+            const isBackend = modeToggle.checked;
+
+            frontendTasks.hidden = isBackend;
+            backendTasks.hidden = !isBackend;
+
+            frontendLabel.classList.toggle("active", !isBackend);
+            backendLabel.classList.toggle("active", isBackend);
+
+        });
+    </script>
+
 </body>
 </html>

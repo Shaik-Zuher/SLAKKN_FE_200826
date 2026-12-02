@@ -510,6 +510,72 @@ footer{
     color: #263238;
     background-color: #c8e6c9;
 }
+
+/* Learning Mode Selector */
+
+.mode-selector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px auto;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.mode-selector span {
+    color: #888;
+    transition: 0.3s;
+}
+
+.mode-selector span.active {
+    color: #007bff;
+}
+
+/* Toggle Switch */
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 55px;
+    height: 28px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: #007bff;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.slider::before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.switch input:checked + .slider {
+    background-color: #28a745;
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(27px);
+}
+
 @media (max-width:780px){
     #task{
         grid-template-columns: repeat(2,1fr);
