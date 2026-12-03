@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For Loop and Arrays</title>
+
+    <link rel="stylesheet" href="../assets/styles.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <h1>For Loop and Arrays</h1>
+
+        <nav>
+            <a href="#task1">Basic Tasks</a>
+            <a href="#array-tasks">Array Tasks</a>
+        </nav>
+    </header>
+
+    <section class="task" id="task1">
+        <h1 style="text-align: center;">Check the Console</h1>
+    </section>
+
+    <script>
+
+        // Task 1
+        var studentName = "Arun";
+        let score = 50;
+        score = 75;
+        const course = "Javascript";
+
+        console.log(studentName, score, course);
+
+
+        // Task 2
+        function checkScope() {
+            if (true) {
+                var first = 10;
+                let second = 20;
+                const third = 30;
+
+                console.log(first, second, third);
+            }
+
+            console.log(first);
+            // second and third cannot be accessed here
+        }
+
+        checkScope();
+
+
+        // Task 3
+        let marks = 80;
+
+        const showMarks = () => {
+            let marks = 95;
+            console.log(marks);
+        }
+
+        showMarks();
+        console.log(marks);
+
+
+        // Task 4
+        const status = (marks >= 50) ? "Pass" : "Fail";
+        console.log(status);
+
+
+        // Task 5
+        const checkAge = (age) => {
+            if (age < 18) {
+                return "Not Eligible";
+            }
+
+            return "Eligible";
+        }
+
+        console.log(checkAge(16));
+
+
+        // Task 6
+        const Counter = () => {
+            let count = 10;
+
+            const inner = () => {
+                count += 1;
+                return count;
+            }
+
+            inner();
+            console.log(count);
+        }
+
+        Counter();
+
+
+        // Task 7
+        let total = 100;
+
+        total += 50;
+
+        console.log(total++);
+        console.log(total);
+        console.log(++total);
+
+
+        // Task 8
+        let result = 10 + true;
+
+        console.log(typeof(result));
+
+        result += "Ten";
+
+        console.log(result);
+
+
+        // Task 9
+        let enteredPin = "1234";
+        let savedPin = 1234;
+
+        console.log(enteredPin == savedPin);
+        console.log(enteredPin === savedPin);
+
+        enteredPin = Number(enteredPin);
+
+        console.log(enteredPin == savedPin);
+        console.log(enteredPin === savedPin);
+
+
+        // Task 10
+        let value = null;
+
+        console.log(!value);
+        console.log(value === null);
+
+        value = 0;
+        console.log(!value);
+
+        value = "";
+        console.log(!value);
+
+        value = "JS";
+        console.log(!value);
+
+
+        // =========================
+        // BASIC ARRAY TASKS
+        // =========================
+
+        console.log("===== ARRAY TASKS =====");
+
+
+        // Task 1: Print each element
+        {
+            let arr = [10, 20, 30];
+
+            for (let i = 0; i < arr.length; i++) {
+                console.log(arr[i]);
+            }
+        }
+
+
+        // Task 2: Find sum of all elements
+        {
+            let arr = [5, 10, 15];
+            let sum = 0;
+
+            for (let i = 0; i < arr.length; i++) {
+                sum += arr[i];
+            }
+
+            console.log("Sum:", sum);
+        }
+
+
+        // Task 3: Print only even numbers
+        {
+            let arr = [1, 2, 3, 4, 5, 6];
+
+            for (let i = 0; i < arr.length; i++) {
+                if (arr[i] % 2 === 0) {
+                    console.log(arr[i]);
+                }
+            }
+        }
+
+
+        // Task 4: Count numbers greater than 10
+        {
+            let arr = [5, 12, 8, 20, 10];
+            let count = 0;
+
+            for (let i = 0; i < arr.length; i++) {
+                if (arr[i] > 10) {
+                    count++;
+                }
+            }
+
+            console.log("Count:", count);
+        }
+
+
+        // Task 5: Double each value
+        {
+            let arr = [2, 4, 6];
+            let doubled = [];
+
+            for (let i = 0; i < arr.length; i++) {
+                doubled[i] = arr[i] * 2;
+            }
+
+            console.log(doubled);
+        }
+
+
+        // =========================
+        // ADDITIONAL ARRAY TASKS
+        // =========================
+
+        console.log("===== ADDITIONAL ARRAY TASKS =====");
+
+
+        // Task 1: Count positive, negative and zeros
+        {
+            let arr = [5, -2, 0, 8, -4, 0];
+
+            let positive = 0;
+            let negative = 0;
+            let zeros = 0;
+
+            for (let i = 0; i < arr.length; i++) {
+                if (arr[i] > 0) {
+                    positive++;
+                }
+                else if (arr[i] < 0) {
+                    negative++;
+                }
+                else {
+                    zeros++;
+                }
+            }
+
+            console.log("Positive:", positive);
+            console.log("Negative:", negative);
+            console.log("Zeros:", zeros);
+        }
+
+
+        // Task 2: Copy only odd numbers
+        {
+            let arr = [10, 15, 20, 25, 30, 35];
+            let odd = [];
+            let j = 0;
+
+            for (let i = 0; i < arr.length; i++) {
+                if (arr[i] % 2 !== 0) {
+                    odd[j] = arr[i];
+                    j++;
+                }
+            }
+
+            console.log(odd);
+        }
+
+
+        // Task 3: Find last index of target
+        {
+            let arr = [10, 20, 30, 20, 40];
+            let target = 20;
+            let index = -1;
+
+            for (let i = 0; i < arr.length; i++) {
+                if (arr[i] === target) {
+                    index = i;
+                }
+            }
+
+            console.log("Last index:", index);
+        }
+
+
+        // Task 4: Copy array in reverse order
+        {
+            let arr = [10, 20, 30, 40];
+            let reversed = [];
+            let j = 0;
+
+            for (let i = arr.length - 1; i >= 0; i--) {
+                reversed[j] = arr[i];
+                j++;
+            }
+
+            console.log(reversed);
+        }
+
+
+        // Task 5: Find second smallest distinct number
+        {
+            let arr = [8, 3, 1, 1, 2, 5];
+
+            let smallest = Infinity;
+            let secondSmallest = Infinity;
+
+            for (let i = 0; i < arr.length; i++) {
+
+                if (arr[i] < smallest) {
+                    secondSmallest = smallest;
+                    smallest = arr[i];
+                }
+                else if (
+                    arr[i] > smallest &&
+                    arr[i] < secondSmallest
+                ) {
+                    secondSmallest = arr[i];
+                }
+            }
+
+            if (secondSmallest === Infinity) {
+                console.log("No second smallest distinct number");
+            }
+            else {
+                console.log("Second smallest:", secondSmallest);
+            }
+        }
+
+    </script>
+
+</body>
+</html>
