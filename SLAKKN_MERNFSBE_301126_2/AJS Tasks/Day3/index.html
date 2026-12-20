@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Array Methods</title>
+
+    <link rel="stylesheet" href="../assets/styles.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <h1>Array Methods</h1>
+
+        <nav>
+            <a href="#task1">Array Tasks</a>
+        </nav>
+    </header>
+
+    <section class="task" id="task1">
+        <h1 style="text-align: center;">Check the Console</h1>
+    </section>
+
+    <script>
+
+        // Task 1
+        let multiples=[3, 5, 9, 10, 12, 14];
+        multiples.forEach((e,i) => {
+            if(e%3==0){
+                console.log(e);
+            }
+        });
+        let courses=[{name:"react",price:25000},{name:"JS",price:10000},{name:"Node",price:36000},{name:"HTML",price:0},{name:"CSS",price:1000}];
+        let names=courses.map((e)=>{return e["name"]});
+        console.log(courses.find((e)=>e.price>30000));
+        console.log(courses.filter((e)=>e.price<=7000));
+        let sum=courses.reduce((a,e)=>{return a+e.price},0);
+        console.log(sum/courses.length)
+        
+        //Task2
+        let first=courses.find((e)=>(e.price>=5000 && e.price<=10000));
+        let all=courses.filter((e)=>{return e.price>=5000 && e.price<=10000});
+        console.log(first,all)
+
+        //Task3
+        const cart = [
+            { name: "Keyboard", price: 800, quantity: 2 },
+            { name: "Mouse", price: 500, quantity: 0 },
+            { name: "Headset", price: 1200, quantity: 1 }
+        ];
+        console.log(cart.filter((e)=>e.price>0));
+        let nw=cart.map((e)=>{return {name:e.name,subtotal:e.price*e["quantity"]}});
+        console.log(nw);
+        console.log(nw.reduce((a,e)=>a+e.subtotal,0));
+        
+        //Task4
+        const marks = [45, 60, 75];
+        const updatedMarks = marks.map((mark) => {
+            return mark + 5;
+        });
+
+        console.log(updatedMarks);
+        marks.forEach((e)=>console.log(e+5));
+    </script>
+
+</body>
+</html>
