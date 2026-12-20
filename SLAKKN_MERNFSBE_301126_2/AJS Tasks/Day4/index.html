@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JS CCP</title>
+
+    <link rel="stylesheet" href="../assets/styles.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <h1>Callback,Closure,Fetch</h1>
+
+        <nav>
+            <a href="#task1">Task</a>
+        </nav>
+    </header>
+
+    <section class="task" id="task1">
+        <h1 style="text-align: center;">Check the Console</h1>
+    </section>
+
+    <script>
+        //Task1
+        function callback(name){
+            console.log(name)
+        }
+        const name=(name,callback)=>{
+            callback(name);
+        }
+        name("Zuhaik",callback);
+
+        //Task2
+        const Counter=()=>{
+            let count=0;
+            const step_up=()=>{
+                return count+=1;
+            }
+            return step_up;
+        }
+        let count=Counter();
+        console.log(count());
+        console.log(count());
+        console.log(count());
+        
+        //Task3
+        function checkNumber(num) {
+            return new Promise((resolve, reject) => {
+
+                if (num % 2 === 0) {
+                    resolve("Even Number");
+                } else {
+                    reject("Odd Number");
+                }
+
+            });
+        }
+
+        checkNumber(10)
+            .then((data) => {
+                console.log(data);
+            })
+            .catch((error) => {
+                console.log(error);
+            });
+
+        checkNumber(7)
+            .then((data) => {
+                console.log(data);
+            })
+            .catch((error) => {
+                console.log(error);
+            });
+        //Task4
+        let promise=()=>{
+            return new Promise((resolve,reject)=>{
+                setTimeout(()=>{
+                    if(true){
+                    resolve("Data Recieved Successfully");
+                }
+                },3000);
+            });
+    }
+        async function ayaw(){
+            console.log("Loading");
+            let result=await promise();
+            console.log(result);
+            console.log("Process Completed");
+        }
+        ayaw();
+        
+        //Task5
+        let data=()=>{
+            return fetch("https://jsonplaceholder.typicode.com/users");
+        }
+        async function names() {
+            let result=await data();
+            if(result.ok){
+                let users = await result.json();
+                
+                users.forEach((e,i)=>{
+                    console.log("Name:",e.name)
+                })
+            }
+        }
+        names();
+    </script>
+
+</body>
+</html>
